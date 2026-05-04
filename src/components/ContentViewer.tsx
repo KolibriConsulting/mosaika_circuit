@@ -33,8 +33,8 @@ export function ContentViewer({ location, onComplete, isLast }: ContentViewerPro
           <div className="w-2 h-2 rounded-full bg-accent animate-pulse-ring" />
           <span className="text-accent text-xs font-semibold uppercase tracking-widest">Zone atteinte</span>
         </div>
-        <h2 className="text-white text-xl font-bold leading-tight">{location.name}</h2>
-        <p className="text-white/50 text-sm mt-0.5">{location.description}</p>
+        <h2 className="text-slate-800 text-xl font-bold leading-tight">{location.name}</h2>
+        <p className="text-slate-500 text-sm mt-0.5">{location.description}</p>
       </div>
 
       {/* Scrollable content */}
@@ -52,13 +52,13 @@ export function ContentViewer({ location, onComplete, isLast }: ContentViewerPro
               <>
                 <button
                   onClick={() => setImgIdx((i) => (i - 1 + images.length) % images.length)}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 glass rounded-full w-8 h-8 flex items-center justify-center text-white text-sm"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 glass rounded-full w-8 h-8 flex items-center justify-center text-slate-700 text-sm"
                 >
                   ‹
                 </button>
                 <button
                   onClick={() => setImgIdx((i) => (i + 1) % images.length)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 glass rounded-full w-8 h-8 flex items-center justify-center text-white text-sm"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 glass rounded-full w-8 h-8 flex items-center justify-center text-slate-700 text-sm"
                 >
                   ›
                 </button>
@@ -67,7 +67,7 @@ export function ContentViewer({ location, onComplete, isLast }: ContentViewerPro
                     <button
                       key={i}
                       onClick={() => setImgIdx(i)}
-                      className={`rounded-full transition-all ${i === imgIdx ? 'w-4 h-1.5 bg-accent' : 'w-1.5 h-1.5 bg-white/50'}`}
+                      className={`rounded-full transition-all ${i === imgIdx ? 'w-4 h-1.5 bg-accent' : 'w-1.5 h-1.5 bg-white/60'}`}
                     />
                   ))}
                 </div>
@@ -79,7 +79,7 @@ export function ContentViewer({ location, onComplete, isLast }: ContentViewerPro
         {/* Text */}
         {location.content.text && (
           <div className="glass rounded-2xl p-4">
-            <p className="text-white/85 text-sm leading-relaxed">{location.content.text}</p>
+            <p className="text-slate-700 text-sm leading-relaxed">{location.content.text}</p>
           </div>
         )}
 
@@ -89,17 +89,13 @@ export function ContentViewer({ location, onComplete, isLast }: ContentViewerPro
             <button
               onClick={toggleAudio}
               className="w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center"
-              style={{ background: 'rgba(0,212,170,0.25)', border: '1px solid rgba(0,212,170,0.5)' }}
+              style={{ background: 'rgba(0,184,150,0.15)', border: '1px solid rgba(0,184,150,0.4)' }}
             >
-              {audioPlaying ? (
-                <span className="text-accent text-lg">⏸</span>
-              ) : (
-                <span className="text-accent text-lg">▶</span>
-              )}
+              <span className="text-accent text-lg font-bold">{audioPlaying ? '⏸' : '▶'}</span>
             </button>
             <div>
               <p className="text-accent text-xs font-semibold uppercase tracking-wider">Audio</p>
-              <p className="text-white/60 text-sm mt-0.5">
+              <p className="text-slate-500 text-sm mt-0.5">
                 {audioPlaying ? 'En cours de lecture…' : 'Appuyez pour écouter'}
               </p>
             </div>
@@ -128,7 +124,7 @@ export function ContentViewer({ location, onComplete, isLast }: ContentViewerPro
       {/* Complete button */}
       <div className="px-5 pb-6 pt-3">
         <GlassButton variant="primary" fullWidth size="lg" onClick={onComplete}>
-          {isLast ? '🎉 Terminer le parcours' : '✓ Lieu complété — Suivant'}
+          {isLast ? 'Terminer le parcours' : 'Lieu complété — Suivant'}
         </GlassButton>
       </div>
     </div>

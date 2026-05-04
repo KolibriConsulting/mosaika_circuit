@@ -46,19 +46,16 @@ export default function AdminPage() {
   }
 
   return (
-    <div
-      className="relative w-full h-full overflow-auto scrollbar-hidden"
-      style={{ background: 'radial-gradient(ellipse at 30% 10%, #1a0a3a 0%, #0a0a1a 55%, #001a15 100%)' }}
-    >
+    <div className="relative w-full h-full overflow-auto scrollbar-hidden">
       <div className="relative z-10 max-w-md mx-auto px-5 py-8 min-h-full flex flex-col">
         {/* Header */}
         <div className="flex items-center gap-3 mb-8">
-          <button onClick={() => navigate('/')} className="glass rounded-xl p-2.5 text-white/60 hover:text-white transition-colors">
+          <button onClick={() => navigate('/')} className="glass rounded-xl p-2.5 text-slate-500 hover:text-slate-800 transition-colors">
             ←
           </button>
           <div className="flex-1">
-            <h1 className="text-white text-xl font-bold">Administration</h1>
-            <p className="text-white/40 text-xs">Gérez vos parcours</p>
+            <h1 className="text-slate-800 text-xl font-bold">Administration</h1>
+            <p className="text-slate-400 text-xs">Gérez vos parcours</p>
           </div>
           <GlassButton variant="primary" size="sm" onClick={() => setShowNew(true)}>
             + Nouveau
@@ -68,7 +65,7 @@ export default function AdminPage() {
         {/* New parcours form */}
         {showNew && (
           <GlassCard className="p-5 mb-5 animate-slide-up">
-            <h3 className="text-white font-semibold mb-4">Nouveau parcours</h3>
+            <h3 className="text-slate-800 font-semibold mb-4">Nouveau parcours</h3>
             <div className="space-y-3">
               <input
                 className="glass-input w-full rounded-xl px-4 py-3 text-sm"
@@ -100,8 +97,7 @@ export default function AdminPage() {
         <div className="space-y-4 flex-1">
           {parcours.length === 0 && !showNew && (
             <div className="glass rounded-2xl p-10 text-center">
-              <p className="text-4xl mb-3">🗺️</p>
-              <p className="text-white/50 text-sm mb-4">Aucun parcours créé.</p>
+              <p className="text-slate-400 text-sm mb-4">Aucun parcours créé.</p>
               <GlassButton variant="primary" onClick={() => setShowNew(true)}>
                 Créer mon premier parcours
               </GlassButton>
@@ -112,35 +108,37 @@ export default function AdminPage() {
             <GlassCard key={p.id} className="p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-white font-bold text-sm leading-tight">{p.name}</h3>
-                  <p className="text-white/40 text-xs mt-0.5 line-clamp-1">{p.description || 'Sans description'}</p>
+                  <h3 className="text-slate-800 font-bold text-sm leading-tight">{p.name}</h3>
+                  <p className="text-slate-400 text-xs mt-0.5 line-clamp-1">{p.description || 'Sans description'}</p>
                   <div className="flex items-center gap-2 mt-2">
-                    <span className="text-white/30 text-xs">📍 {p.locations.length} lieux</span>
-                    <span className="text-white/30 text-xs">·</span>
-                    <span className="text-white/30 text-xs">{new Date(p.updatedAt).toLocaleDateString('fr-BE')}</span>
+                    <span className="text-slate-400 text-xs">{p.locations.length} lieux</span>
+                    <span className="text-slate-300 text-xs">·</span>
+                    <span className="text-slate-400 text-xs">{new Date(p.updatedAt).toLocaleDateString('fr-BE')}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex gap-2 mt-4 pt-3 border-t border-white/10">
+              <div className="flex gap-2 mt-4 pt-3 border-t border-slate-200">
                 <button
                   onClick={() => handleCopyUrl(p.id)}
-                  className="flex-1 glass rounded-xl py-2 text-xs font-medium transition-all hover:bg-white/10"
-                  style={{ color: copied === p.id ? '#00d4aa' : 'rgba(255,255,255,0.6)' }}
+                  className="flex-1 glass rounded-xl py-2 text-xs font-medium transition-all hover:bg-slate-100"
+                  style={{ color: copied === p.id ? '#00b896' : undefined }}
                 >
-                  {copied === p.id ? '✓ Copié !' : '🔗 Partager'}
+                  <span className={copied === p.id ? '' : 'text-slate-500'}>
+                    {copied === p.id ? 'Copié !' : 'Partager'}
+                  </span>
                 </button>
                 <button
                   onClick={() => navigate(`/admin/edit/${p.id}`)}
                   className="flex-1 glass-accent rounded-xl py-2 text-xs font-medium text-accent hover:bg-accent/20 transition-all"
                 >
-                  ✏️ Éditer
+                  Éditer
                 </button>
                 <button
                   onClick={() => handleDelete(p.id)}
-                  className="glass rounded-xl px-3 py-2 text-xs font-medium text-red-400/70 hover:bg-red-500/15 transition-all"
+                  className="glass rounded-xl px-3 py-2 text-xs font-medium text-red-500 hover:bg-red-50 transition-all"
                 >
-                  🗑️
+                  Suppr.
                 </button>
               </div>
             </GlassCard>

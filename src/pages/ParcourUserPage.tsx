@@ -43,7 +43,6 @@ export default function ParcourUserPage() {
   const currentLocation = orderedLocations[currentIndex] ?? null;
   const isLastLocation = currentIndex === orderedLocations.length - 1;
 
-  // Detect geofence entry for current location
   useEffect(() => {
     if (phase !== 'experience' || !currentLocation) return;
     const result = geofenceResults.find((r) => r.locationId === currentLocation.id);
@@ -78,7 +77,6 @@ export default function ParcourUserPage() {
     setShowMap(false);
   }
 
-  // Distance to current location
   const distanceToCurrent =
     geo.latitude !== null && geo.longitude !== null && currentLocation
       ? haversineDistance(geo.latitude, geo.longitude, currentLocation.latitude, currentLocation.longitude)
@@ -86,8 +84,8 @@ export default function ParcourUserPage() {
 
   if (!parcours) {
     return (
-      <div className="w-full h-full flex items-center justify-center" style={{ background: '#0a0a1a' }}>
-        <div className="text-white/40 text-sm">Chargement…</div>
+      <div className="w-full h-full flex items-center justify-center">
+        <div className="text-slate-400 text-sm">Chargement…</div>
       </div>
     );
   }
@@ -95,22 +93,11 @@ export default function ParcourUserPage() {
   // ── INTRO PHASE ──────────────────────────────────────────────────────────
   if (phase === 'intro') {
     return (
-      <div
-        className="relative w-full h-full flex flex-col overflow-hidden"
-        style={{ background: 'radial-gradient(ellipse at 30% 10%, #1a0a3a 0%, #0a0a1a 55%, #001a15 100%)' }}
-      >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 80% 80%, rgba(0,212,170,0.06) 0%, transparent 50%), radial-gradient(circle at 20% 20%, rgba(139,92,246,0.08) 0%, transparent 50%)',
-          }}
-        />
-
+      <div className="relative w-full h-full flex flex-col overflow-hidden">
         {parcours.coverImage && (
           <div className="relative h-64 flex-shrink-0 overflow-hidden">
             <img src={parcours.coverImage} alt={parcours.name} className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/30 to-black/90" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/10 to-white/70" />
           </div>
         )}
 
@@ -120,46 +107,36 @@ export default function ParcourUserPage() {
               <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
               <span className="text-accent text-xs font-semibold uppercase tracking-widest">Parcours</span>
             </div>
-            <h1 className="text-3xl font-bold text-white leading-tight mb-3">{parcours.name}</h1>
-            <p className="text-white/60 text-sm leading-relaxed">{parcours.description}</p>
+            <h1 className="text-3xl font-bold text-slate-800 leading-tight mb-3">{parcours.name}</h1>
+            <p className="text-slate-500 text-sm leading-relaxed">{parcours.description}</p>
 
             <div className="flex gap-3 mt-5">
-              <div className="glass rounded-2xl px-4 py-3 flex items-center gap-2">
-                <span className="text-accent text-lg">📍</span>
-                <div>
-                  <p className="text-accent text-base font-bold leading-none">{orderedLocations.length}</p>
-                  <p className="text-white/40 text-xs">lieux</p>
-                </div>
+              <div className="glass rounded-2xl px-4 py-3">
+                <p className="text-accent text-base font-bold leading-none">{orderedLocations.length}</p>
+                <p className="text-slate-400 text-xs">lieux</p>
               </div>
-              <div className="glass rounded-2xl px-4 py-3 flex items-center gap-2">
-                <span className="text-accent text-lg">⏱️</span>
-                <div>
-                  <p className="text-accent text-base font-bold leading-none">~{orderedLocations.length * 10}</p>
-                  <p className="text-white/40 text-xs">minutes</p>
-                </div>
+              <div className="glass rounded-2xl px-4 py-3">
+                <p className="text-accent text-base font-bold leading-none">~{orderedLocations.length * 10}</p>
+                <p className="text-slate-400 text-xs">minutes</p>
               </div>
-              <div className="glass rounded-2xl px-4 py-3 flex items-center gap-2">
-                <span className="text-accent text-lg">📷</span>
-                <div>
-                  <p className="text-accent text-base font-bold leading-none">AR</p>
-                  <p className="text-white/40 text-xs">caméra</p>
-                </div>
+              <div className="glass rounded-2xl px-4 py-3">
+                <p className="text-accent text-base font-bold leading-none">AR</p>
+                <p className="text-slate-400 text-xs">caméra</p>
               </div>
             </div>
           </div>
 
           <div className="space-y-3 animate-slide-up">
-            <div className="glass rounded-2xl px-4 py-3 flex items-start gap-3">
-              <span className="text-base flex-shrink-0 mt-0.5">📍</span>
-              <p className="text-white/60 text-xs leading-relaxed">
-                L'application utilise votre <span className="text-white/80">GPS</span> et votre{' '}
-                <span className="text-white/80">caméra</span> pour une expérience immersive. Ces données restent sur votre appareil.
+            <div className="glass rounded-2xl px-4 py-3">
+              <p className="text-slate-500 text-xs leading-relaxed">
+                L'application utilise votre <span className="text-slate-700">GPS</span> et votre{' '}
+                <span className="text-slate-700">caméra</span> pour une expérience immersive. Ces données restent sur votre appareil.
               </p>
             </div>
             <GlassButton variant="primary" fullWidth size="lg" onClick={handleStart}>
-              🚀 Commencer l'aventure
+              Commencer l'aventure
             </GlassButton>
-            <button onClick={() => navigate('/')} className="w-full text-white/30 text-sm py-2 hover:text-white/50 transition-colors">
+            <button onClick={() => navigate('/')} className="w-full text-slate-400 text-sm py-2 hover:text-slate-600 transition-colors">
               Retour à l'accueil
             </button>
           </div>
@@ -171,9 +148,9 @@ export default function ParcourUserPage() {
   // ── LOADING PHASE ─────────────────────────────────────────────────────────
   if (phase === 'loading') {
     return (
-      <div className="w-full h-full flex items-center justify-center flex-col gap-4" style={{ background: '#0a0a1a' }}>
+      <div className="w-full h-full flex items-center justify-center flex-col gap-4">
         <div className="w-16 h-16 rounded-full border-2 border-accent/30 border-t-accent animate-spin" />
-        <p className="text-white/50 text-sm">Activation GPS et caméra…</p>
+        <p className="text-slate-500 text-sm">Activation GPS et caméra…</p>
       </div>
     );
   }
@@ -181,26 +158,27 @@ export default function ParcourUserPage() {
   // ── COMPLETED PHASE ───────────────────────────────────────────────────────
   if (phase === 'completed') {
     return (
-      <div
-        className="relative w-full h-full flex flex-col items-center justify-center px-8 text-center overflow-hidden"
-        style={{ background: 'radial-gradient(ellipse at 50% 30%, #00432d 0%, #0a0a1a 60%)' }}
-      >
-        <div className="animate-bounce-gentle text-7xl mb-6">🎉</div>
-        <h2 className="text-white text-3xl font-bold mb-3">Félicitations !</h2>
-        <p className="text-white/60 text-sm leading-relaxed mb-2">
-          Vous avez complété
-        </p>
+      <div className="relative w-full h-full flex flex-col items-center justify-center px-8 text-center overflow-hidden">
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: 'radial-gradient(ellipse at 50% 30%, rgba(0,184,150,0.07) 0%, transparent 70%)' }}
+        />
+        <div className="w-16 h-16 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center mb-6">
+          <span className="text-accent text-2xl font-bold">✓</span>
+        </div>
+        <h2 className="text-slate-800 text-3xl font-bold mb-3">Félicitations !</h2>
+        <p className="text-slate-500 text-sm leading-relaxed mb-2">Vous avez complété</p>
         <p className="text-accent font-bold text-lg mb-6">{parcours.name}</p>
         <div className="glass rounded-2xl px-6 py-4 mb-8">
           <div className="flex gap-6 text-center">
             <div>
               <p className="text-accent text-2xl font-bold">{orderedLocations.length}</p>
-              <p className="text-white/40 text-xs">Lieux visités</p>
+              <p className="text-slate-400 text-xs">Lieux visités</p>
             </div>
-            <div className="w-px bg-white/10" />
+            <div className="w-px bg-slate-200" />
             <div>
               <p className="text-accent text-2xl font-bold">{orderedLocations.length * 10}</p>
-              <p className="text-white/40 text-xs">Minutes</p>
+              <p className="text-slate-400 text-xs">Minutes</p>
             </div>
           </div>
         </div>
@@ -214,10 +192,9 @@ export default function ParcourUserPage() {
   // ── EXPERIENCE / CONTENT / NAVIGATION PHASES ─────────────────────────────
   return (
     <div className="relative w-full h-full overflow-hidden">
-      {/* Camera or gradient background */}
       <CameraBackground stream={cam.stream} />
 
-      {/* Dark overlay */}
+      {/* Dark overlay for readability over camera */}
       <div className="absolute inset-0 z-10 bg-black/35" />
 
       {/* Full-screen map overlay */}
@@ -234,7 +211,7 @@ export default function ParcourUserPage() {
           </div>
           <div className="glass-dark px-4 py-4 flex gap-3">
             <GlassButton fullWidth variant="ghost" onClick={() => setShowMap(false)}>
-              ← Retour
+              Retour
             </GlassButton>
             {phase === 'navigation' && (
               <GlassButton fullWidth variant="primary" onClick={handleContinueNavigation}>
@@ -253,29 +230,28 @@ export default function ParcourUserPage() {
             <div className="glass-dark rounded-2xl px-4 py-3 flex items-center gap-3">
               <button
                 onClick={() => navigate('/')}
-                className="text-white/40 hover:text-white text-lg transition-colors flex-shrink-0"
+                className="text-slate-400 hover:text-slate-700 text-lg transition-colors flex-shrink-0"
               >
                 ←
               </button>
               <div className="flex-1 min-w-0">
-                <p className="text-white/40 text-xs truncate">{parcours.name}</p>
-                <p className="text-white text-sm font-semibold truncate leading-tight">
+                <p className="text-slate-400 text-xs truncate">{parcours.name}</p>
+                <p className="text-slate-800 text-sm font-semibold truncate leading-tight">
                   {phase === 'content'
                     ? currentLocation?.name ?? ''
                     : phase === 'navigation'
                     ? `Direction: ${orderedLocations[currentIndex]?.name ?? ''}`
                     : phase === 'experience'
-                    ? `En route…`
+                    ? 'En route…'
                     : ''}
                 </p>
               </div>
               <div className="flex-shrink-0 flex items-center gap-1">
-                {/* GPS indicator */}
                 <div
                   className={`w-2 h-2 rounded-full ${geo.latitude ? 'bg-accent animate-pulse' : 'bg-yellow-400'}`}
                   title={geo.latitude ? 'GPS actif' : 'En attente GPS'}
                 />
-                <span className="text-white/40 text-xs">{completedIds.length}/{orderedLocations.length}</span>
+                <span className="text-slate-400 text-xs">{completedIds.length}/{orderedLocations.length}</span>
               </div>
             </div>
           </div>
@@ -283,20 +259,18 @@ export default function ParcourUserPage() {
           {/* GPS/camera errors */}
           {(geo.error || cam.error) && (
             <div className="px-4 mt-2 pointer-events-auto">
-              <div className="glass rounded-xl px-3 py-2 border border-yellow-400/30">
-                <p className="text-yellow-300/80 text-xs">
-                  {geo.error ? `📍 GPS: ${geo.error}` : `📷 Caméra: ${cam.error}`}
+              <div className="glass rounded-xl px-3 py-2 border border-yellow-400/40">
+                <p className="text-yellow-600 text-xs">
+                  {geo.error ? `GPS: ${geo.error}` : `Caméra: ${cam.error}`}
                 </p>
               </div>
             </div>
           )}
 
-          {/* Spacer */}
           <div className="flex-1" />
 
           {/* Bottom panel */}
           <div className="flex-shrink-0 px-4 pb-safe pb-6 pointer-events-auto">
-            {/* EXPERIENCE: navigation to next */}
             {phase === 'experience' && currentLocation && (
               <div className="space-y-3">
                 {geo.latitude !== null && geo.longitude !== null && distanceToCurrent !== null ? (
@@ -313,8 +287,8 @@ export default function ParcourUserPage() {
                   <div className="glass-dark rounded-2xl p-4 flex items-center gap-3">
                     <div className="w-5 h-5 rounded-full border-2 border-accent/30 border-t-accent animate-spin flex-shrink-0" />
                     <div>
-                      <p className="text-white text-sm font-semibold">Localisation en cours…</p>
-                      <p className="text-white/40 text-xs mt-0.5">Direction: {currentLocation.name}</p>
+                      <p className="text-slate-700 text-sm font-semibold">Localisation en cours…</p>
+                      <p className="text-slate-400 text-xs mt-0.5">Direction: {currentLocation.name}</p>
                     </div>
                     <button onClick={() => setShowMap(true)} className="glass rounded-xl px-3 py-2 text-accent text-xs ml-auto">
                       Carte
@@ -324,7 +298,6 @@ export default function ParcourUserPage() {
               </div>
             )}
 
-            {/* CONTENT: show location content */}
             {phase === 'content' && currentLocation && (
               <div
                 className="glass-dark rounded-3xl overflow-hidden animate-slide-up"
@@ -338,29 +311,28 @@ export default function ParcourUserPage() {
               </div>
             )}
 
-            {/* NAVIGATION: between locations */}
             {phase === 'navigation' && currentIndex < orderedLocations.length && (
               <div className="glass-dark rounded-2xl p-5 animate-slide-up">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-full bg-accent/20 border border-accent/40 flex items-center justify-center text-accent text-lg">
-                    🎯
+                  <div className="w-10 h-10 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center text-accent font-bold">
+                    {currentIndex + 1}
                   </div>
                   <div>
-                    <p className="text-white/50 text-xs">Prochain lieu</p>
-                    <p className="text-white font-bold">{orderedLocations[currentIndex].name}</p>
+                    <p className="text-slate-400 text-xs">Prochain lieu</p>
+                    <p className="text-slate-800 font-bold">{orderedLocations[currentIndex].name}</p>
                   </div>
                 </div>
                 {distanceToCurrent !== null && (
-                  <p className="text-white/50 text-sm mb-4">
-                    📍 {formatDistance(distanceToCurrent)} à pied
+                  <p className="text-slate-500 text-sm mb-4">
+                    {formatDistance(distanceToCurrent)} à pied
                   </p>
                 )}
                 <div className="flex gap-3">
                   <GlassButton fullWidth variant="ghost" onClick={() => setShowMap(true)}>
-                    🗺️ Voir la carte
+                    Voir la carte
                   </GlassButton>
                   <GlassButton fullWidth variant="primary" onClick={handleContinueNavigation}>
-                    C'est parti →
+                    C'est parti
                   </GlassButton>
                 </div>
               </div>

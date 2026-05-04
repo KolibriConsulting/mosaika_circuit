@@ -15,21 +15,12 @@ export function CameraBackground({ stream }: CameraBackgroundProps) {
 
   if (!stream) {
     return (
-      <div className="absolute inset-0 z-0">
-        <div
-          className="w-full h-full"
-          style={{
-            background: 'radial-gradient(ellipse at 30% 20%, #1a0a3a 0%, #0a0a1a 50%, #001a15 100%)',
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 80% 80%, rgba(0,212,170,0.05) 0%, transparent 60%), radial-gradient(circle at 20% 60%, rgba(139,92,246,0.07) 0%, transparent 50%)',
-          }}
-        />
-      </div>
+      <div
+        className="absolute inset-0 z-0 w-full h-full"
+        style={{
+          background: 'linear-gradient(135deg, #dbeafe 0%, #d1fae5 50%, #ede9fe 100%)',
+        }}
+      />
     );
   }
 

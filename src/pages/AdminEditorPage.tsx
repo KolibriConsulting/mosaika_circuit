@@ -120,17 +120,17 @@ export default function AdminEditorPage() {
 
   if (!parcours) {
     return (
-      <div className="w-full h-full flex items-center justify-center" style={{ background: '#0a0a1a' }}>
-        <div className="text-white/40 text-sm">Chargement…</div>
+      <div className="w-full h-full flex items-center justify-center">
+        <div className="text-slate-400 text-sm">Chargement…</div>
       </div>
     );
   }
 
   return (
-    <div className="w-full h-full flex flex-col" style={{ background: '#0a0a1a' }}>
+    <div className="w-full h-full flex flex-col">
       {/* Top bar */}
       <div className="flex-shrink-0 glass-dark px-4 py-3 flex items-center gap-3 z-30">
-        <button onClick={() => navigate('/admin')} className="text-white/50 hover:text-white transition-colors text-lg">
+        <button onClick={() => navigate('/admin')} className="text-slate-500 hover:text-slate-800 transition-colors text-lg">
           ←
         </button>
         <div className="flex-1 min-w-0">
@@ -142,18 +142,18 @@ export default function AdminEditorPage() {
           />
         </div>
         <div className="flex items-center gap-2">
-          {saved && <span className="text-accent text-xs animate-fade-in">✓ Sauvegardé</span>}
+          {saved && <span className="text-accent text-xs animate-fade-in">Sauvegardé</span>}
           <button
             onClick={handleCopyUrl}
-            className="glass rounded-xl px-3 py-1.5 text-white/60 text-xs hover:text-accent transition-colors"
+            className="glass rounded-xl px-3 py-1.5 text-slate-500 text-xs hover:text-accent transition-colors"
           >
-            🔗 URL
+            URL
           </button>
           <button
             onClick={() => navigate(`/p/${parcours.id}`)}
             className="glass-accent rounded-xl px-3 py-1.5 text-accent text-xs hover:bg-accent/20 transition-all"
           >
-            ▶ Tester
+            Tester
           </button>
         </div>
       </div>
@@ -165,10 +165,10 @@ export default function AdminEditorPage() {
             key={t}
             onClick={() => setTab(t)}
             className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-all ${
-              tab === t ? 'bg-accent text-slate-900' : 'text-white/50 hover:text-white'
+              tab === t ? 'bg-accent text-white' : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            {t === 'map' ? '🗺️ Carte' : `📍 Lieux (${parcours.locations.length})`}
+            {t === 'map' ? 'Carte' : `Lieux (${parcours.locations.length})`}
           </button>
         ))}
       </div>
@@ -195,18 +195,18 @@ export default function AdminEditorPage() {
                   onClick={() => setAddMode((v) => !v)}
                   className={`flex-1 rounded-2xl py-3 text-sm font-semibold transition-all ${
                     addMode
-                      ? 'bg-accent text-slate-900 shadow-lg shadow-accent/30'
-                      : 'glass text-white/70 hover:text-white'
+                      ? 'bg-accent text-white shadow-lg shadow-accent/30'
+                      : 'glass text-slate-600 hover:text-slate-800'
                   }`}
                 >
-                  {addMode ? '👆 Cliquez pour placer' : '+ Ajouter un lieu'}
+                  {addMode ? 'Cliquez pour placer' : '+ Ajouter un lieu'}
                 </button>
                 <button
                   onClick={applyShortestPath}
-                  className="glass rounded-2xl px-4 py-3 text-white/60 text-xs hover:text-white transition-colors"
+                  className="glass rounded-2xl px-4 py-3 text-slate-500 text-xs hover:text-slate-800 transition-colors"
                   title="Calculer le chemin le plus court"
                 >
-                  🔀
+                  Chemin
                 </button>
               </div>
             </div>
@@ -219,8 +219,7 @@ export default function AdminEditorPage() {
             <div className="flex-1 overflow-y-auto scrollbar-hidden p-4 space-y-3">
               {parcours.locations.length === 0 && (
                 <div className="glass rounded-2xl p-8 text-center mt-4">
-                  <p className="text-3xl mb-2">📍</p>
-                  <p className="text-white/50 text-sm mb-3">Aucun lieu ajouté.</p>
+                  <p className="text-slate-400 text-sm mb-3">Aucun lieu ajouté.</p>
                   <GlassButton size="sm" variant="ghost" onClick={() => setTab('map')}>
                     Aller sur la carte
                   </GlassButton>
@@ -231,7 +230,7 @@ export default function AdminEditorPage() {
                 <div key={loc.id}>
                   <button
                     className={`w-full text-left rounded-2xl p-4 transition-all ${
-                      selectedId === loc.id ? 'glass-accent' : 'glass hover:bg-white/10'
+                      selectedId === loc.id ? 'glass-accent' : 'glass hover:bg-white/80'
                     }`}
                     onClick={() => setSelectedId(selectedId === loc.id ? null : loc.id)}
                   >
@@ -239,27 +238,27 @@ export default function AdminEditorPage() {
                       <div
                         className="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-sm font-bold"
                         style={{
-                          background: selectedId === loc.id ? 'rgba(0,212,170,0.3)' : 'rgba(139,92,246,0.2)',
-                          border: `1px solid ${selectedId === loc.id ? 'rgba(0,212,170,0.5)' : 'rgba(139,92,246,0.3)'}`,
-                          color: selectedId === loc.id ? '#00d4aa' : '#a78bfa',
+                          background: selectedId === loc.id ? 'rgba(0,184,150,0.15)' : 'rgba(139,92,246,0.12)',
+                          border: `1px solid ${selectedId === loc.id ? 'rgba(0,184,150,0.4)' : 'rgba(139,92,246,0.25)'}`,
+                          color: selectedId === loc.id ? '#00b896' : '#8b5cf6',
                         }}
                       >
                         {loc.order}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-white font-semibold text-sm truncate">{loc.name}</p>
-                        <p className="text-white/40 text-xs truncate">{loc.description || 'Sans description'}</p>
+                        <p className="text-slate-800 font-semibold text-sm truncate">{loc.name}</p>
+                        <p className="text-slate-400 text-xs truncate">{loc.description || 'Sans description'}</p>
                       </div>
                       <div className="flex gap-1">
                         <button
                           onClick={(e) => { e.stopPropagation(); moveLocation(loc.id, -1); }}
-                          className="glass rounded-lg w-7 h-7 flex items-center justify-center text-white/50 text-xs hover:text-white"
+                          className="glass rounded-lg w-7 h-7 flex items-center justify-center text-slate-400 text-xs hover:text-slate-700"
                         >
                           ↑
                         </button>
                         <button
                           onClick={(e) => { e.stopPropagation(); moveLocation(loc.id, 1); }}
-                          className="glass rounded-lg w-7 h-7 flex items-center justify-center text-white/50 text-xs hover:text-white"
+                          className="glass rounded-lg w-7 h-7 flex items-center justify-center text-slate-400 text-xs hover:text-slate-700"
                         >
                           ↓
                         </button>
@@ -286,7 +285,7 @@ export default function AdminEditorPage() {
                           onChange={(e) => updateLocation(loc.id, { description: e.target.value })}
                         />
                         <div className="flex items-center gap-3">
-                          <label className="text-white/50 text-xs whitespace-nowrap">
+                          <label className="text-slate-500 text-xs whitespace-nowrap">
                             Zone : {loc.radius}m
                           </label>
                           <input
@@ -295,7 +294,7 @@ export default function AdminEditorPage() {
                             max="200"
                             value={loc.radius}
                             onChange={(e) => updateLocation(loc.id, { radius: Number(e.target.value) })}
-                            className="flex-1 accent-teal-400"
+                            className="flex-1 accent-teal-500"
                           />
                         </div>
                       </div>
@@ -308,10 +307,10 @@ export default function AdminEditorPage() {
                               key={ct}
                               onClick={() => setContentTab(ct)}
                               className={`flex-1 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                                contentTab === ct ? 'bg-accent/20 text-accent border border-accent/30' : 'text-white/40 hover:text-white/70'
+                                contentTab === ct ? 'bg-accent/15 text-accent border border-accent/30' : 'text-slate-400 hover:text-slate-600'
                               }`}
                             >
-                              {{ text: '📝', images: '🖼️', audio: '🎵', video: '🎬' }[ct]}
+                              {{ text: 'Texte', images: 'Images', audio: 'Audio', video: 'Vidéo' }[ct]}
                             </button>
                           ))}
                         </div>
@@ -345,7 +344,7 @@ export default function AdminEditorPage() {
                                     const imgs = (loc.content.images ?? []).filter((_, j) => j !== i);
                                     updateContent(loc.id, 'images', imgs);
                                   }}
-                                  className="text-red-400/70 text-sm hover:text-red-400"
+                                  className="text-red-400 text-sm hover:text-red-600"
                                 >
                                   ×
                                 </button>
@@ -353,7 +352,7 @@ export default function AdminEditorPage() {
                             ))}
                             <button
                               onClick={() => updateContent(loc.id, 'images', [...(loc.content.images ?? []), ''])}
-                              className="glass rounded-xl px-3 py-2 text-xs text-accent/70 hover:text-accent w-full"
+                              className="glass rounded-xl px-3 py-2 text-xs text-accent hover:bg-accent/10 w-full"
                             >
                               + Ajouter une image
                             </button>
@@ -380,13 +379,13 @@ export default function AdminEditorPage() {
                       </div>
 
                       {/* Delete */}
-                      <div className="pt-1 border-t border-white/10">
+                      <div className="pt-1 border-t border-slate-200">
                         <GlassButton
                           variant="danger"
                           size="sm"
                           onClick={() => deleteLocation(loc.id)}
                         >
-                          🗑️ Supprimer ce lieu
+                          Supprimer ce lieu
                         </GlassButton>
                       </div>
                     </div>

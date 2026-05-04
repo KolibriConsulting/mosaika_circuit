@@ -29,12 +29,12 @@ export function NavigationOverlay({
       {/* Next destination */}
       <div className="glass-dark rounded-2xl p-4">
         <div className="flex items-center gap-2 mb-3">
-          <div className="w-6 h-6 rounded-full bg-accent/20 border border-accent/40 flex items-center justify-center text-accent text-xs font-bold">
+          <div className="w-6 h-6 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center text-accent text-xs font-bold">
             {completedCount + 1}
           </div>
           <div>
-            <p className="text-white/50 text-xs uppercase tracking-widest">Prochain lieu</p>
-            <p className="text-white font-semibold text-sm leading-tight">{nextLocation.name}</p>
+            <p className="text-slate-400 text-xs uppercase tracking-widest">Prochain lieu</p>
+            <p className="text-slate-800 font-semibold text-sm leading-tight">{nextLocation.name}</p>
           </div>
         </div>
 
@@ -42,14 +42,14 @@ export function NavigationOverlay({
           {/* Distance */}
           <div className="text-center">
             <p className="text-accent text-2xl font-bold tracking-tight">{formatDistance(distance)}</p>
-            <p className="text-white/40 text-xs">{walkTime}</p>
+            <p className="text-slate-400 text-xs">{walkTime}</p>
           </div>
 
           {/* Compass */}
           <div className="flex flex-col items-center gap-1">
             <div
-              className="w-10 h-10 rounded-full border-2 border-accent/40 flex items-center justify-center relative"
-              style={{ background: 'rgba(0,212,170,0.08)' }}
+              className="w-10 h-10 rounded-full border-2 border-accent/40 flex items-center justify-center"
+              style={{ background: 'rgba(0,184,150,0.08)' }}
             >
               <div
                 className="w-3 h-3 flex items-center justify-center"
@@ -64,10 +64,9 @@ export function NavigationOverlay({
           {/* Map button */}
           <button
             onClick={onOpenMap}
-            className="glass rounded-xl p-3 flex flex-col items-center gap-1 active:scale-95 transition-transform"
+            className="glass rounded-xl px-4 py-3 flex flex-col items-center gap-1 active:scale-95 transition-transform"
           >
-            <span className="text-lg">🗺️</span>
-            <span className="text-white/60 text-xs">Carte</span>
+            <span className="text-slate-600 text-xs font-medium">Carte</span>
           </button>
         </div>
       </div>
@@ -83,12 +82,12 @@ export function NavigationOverlay({
                   ? 'bg-accent'
                   : i === completedCount
                   ? 'bg-accent/40 animate-pulse'
-                  : 'bg-white/15'
+                  : 'bg-slate-200'
               }`}
             />
           ))}
         </div>
-        <span className="text-white/50 text-xs whitespace-nowrap">
+        <span className="text-slate-500 text-xs whitespace-nowrap">
           {completedCount}/{totalCount}
         </span>
       </div>
